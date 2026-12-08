@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars (gitignored) and fill in before apply.
+aws_region   = "eu-central-1"
+project_name = "crema"
+environment  = "lab"
+
+# Required — receives billing alerts when forecasted spend exceeds ~$8 and actual exceeds $10/month.
+budget_email = "you@university.edu"
+
+# After first ECR push, set tags if not using "latest".
+# api_image_tag = "v1"
+# web_image_tag = "v1"

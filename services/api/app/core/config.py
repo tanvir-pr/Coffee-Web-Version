@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     webauthn_rp_name: str = "Crema"
     webauthn_origin: str = "http://localhost:3000"
     google_client_id: str = ""
+    seed_demo_data: bool = False
+    s3_bucket: str = ""
+    s3_public_url_base: str = ""
 
     @property
     def payment_provider(self) -> Literal["stripe", "dev"]:
