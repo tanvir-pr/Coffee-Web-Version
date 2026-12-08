@@ -29,7 +29,8 @@ from app.services.places import ensure_store_profile
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    if get_settings().env == "local" and "pytest" not in sys.modules:
+    settings = get_settings()
+    if (settings.env == "local" or settings.seed_demo_data) and "pytest" not in sys.modules:
         try:
             sessionmaker = get_sessionmaker()
             async with sessionmaker() as session:
