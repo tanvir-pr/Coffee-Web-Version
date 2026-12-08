@@ -65,3 +65,8 @@ variable "cors_extra_origins" {
   type        = string
   default     = ""
 }
+variable "enable_interface_endpoints" {
+  description = "Create ECR/SSM/Logs interface VPC endpoints (~$6/day). Not needed while ECS hosts have public IPs."
+  type        = bool
+  default     = false
+}

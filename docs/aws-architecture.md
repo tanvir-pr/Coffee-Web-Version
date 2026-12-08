@@ -1,6 +1,6 @@
 # AWS architecture (Crema lab)
 
-Region: **eu-central-1** (Frankfurt). Cost-conscious: **no NAT Gateway**; ECS EC2 instances run in **public subnets** with security groups; **RDS** sits in **private subnets**; **VPC endpoints** for ECR, S3, SSM, and CloudWatch Logs.
+Region: **eu-central-1** (Frankfurt). Cost-conscious: **no NAT Gateway**; ECS EC2 instances run in **public subnets** with security groups; **RDS** sits in **private subnets**; free **S3 gateway endpoint**; ECS hosts have public IPs and reach ECR/SSM/Logs through the Internet Gateway. Interface endpoints for ECR/SSM/Logs are optional (`enable_interface_endpoints = true`, ~$3.5/day extra).
 
 ## Diagram
 
@@ -81,16 +81,17 @@ Nothing sensitive is committed; use `terraform.tfvars` (gitignored) for `budget_
 
 ## Estimated cost (1 week, low traffic)
 
-Rough USD **per week** (747 hours); prices vary by account/discounts:
+Rough USD **per week** (168 hours, eu-central-1 on-demand); prices vary by account/discounts:
 
 | Component | Assumption | ~Weekly |
 |-----------|------------|---------|
-| 2 × `t3.small` EC2 | On 24/7 | $6–7 |
-| Application Load Balancer | 1 ALB + low LCU | $4–5 |
-| RDS `db.t4g.micro` | 20 GB gp3 | $2–3 |
-| S3 + Lambda + logs | Demo uploads only | &lt;$1 |
-| VPC endpoints | 5 interface endpoints × 2 AZ | $3–5 |
-| **Total** | | **~$16–21/week** |
+| 2 × `t3.small` EC2 + 30 GB gp3 root each | On 24/7 | ~$9 |
+| Application Load Balancer | 1 ALB + low LCU | ~$5–6 |
+| RDS `db.t4g.micro` | 20 GB gp3 | ~$3.5 |
+| Public IPv4 addresses | 2 EC2 + 2 ALB | ~$3.4 |
+| S3 + Lambda + logs + ECR | Demo uploads only | &lt;$1 |
+| VPC interface endpoints | Off by default | $0 (≈$24/week if enabled) |
+| **Total** | | **~$21–23/week (~$3/day)** |
 
 To reduce cost further (trade-offs for the lab):
 

@@ -41,6 +41,14 @@ resource "aws_security_group" "ecs_instances" {
   }
 
   ingress {
+    description     = "ECS dynamic host ports (bridge mode, hostPort 0) from ALB"
+    from_port       = 32768
+    to_port         = 65535
+    protocol        = "tcp"
+    security_groups = [aws_security_group.alb.id]
+  }
+
+  ingress {
     description = "Redis sidecar on API task (same host ENI)"
     from_port   = 6379
     to_port     = 6379

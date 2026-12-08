@@ -43,7 +43,9 @@ locals {
 }
 
 resource "aws_vpc_endpoint" "interface" {
-  for_each = local.interface_endpoints
+  # ECS hosts run in public subnets with public IPs, so they reach ECR/SSM/Logs via the IGW.
+  # Interface endpoints cost ~$0.26/hour (6 services x 2 AZs) — off by default for the lab.
+  for_each = var.enable_interface_endpoints ? local.interface_endpoints : toset([])
 
   vpc_id              = aws_vpc.main.id
   service_name        = "com.amazonaws.${var.aws_region}.${each.value}"

@@ -12,7 +12,7 @@ Architecture details and how each professor requirement is met: [aws-architectur
 - **S3** bucket for menu images; **Lambda** builds thumbnails when you upload to `uploads/`
 - **ECS on EC2** (orchestrator) with **Auto Scaling** capacity and an **Application Load Balancer**
 
-Estimated cost for ~1 week at low traffic: roughly **$15–22 USD** (ALB, 2× small EC2, RDS, VPC interface endpoints). See [aws-architecture.md](./aws-architecture.md) for a line-item table. A **$10/month budget alert** email is created if you set `budget_email` (warning only — tear down when done).
+Estimated cost for ~1 week at low traffic: roughly **$21–23 USD** (~$3/day: ALB, 2× small EC2, RDS, public IPv4). See [aws-architecture.md](./aws-architecture.md) for a line-item table. A **$10/month budget alert** email is created if you set `budget_email` (warning only — tear down when done).
 
 ---
 

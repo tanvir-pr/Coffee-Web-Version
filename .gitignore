@@ -19,3 +19,6 @@ uv.lock.bak
 *.tfstate
 *.tfstate.*
 infra/aws/terraform.tfvars
+infra/aws/terraform/terraform.tfvars
+*.tfplan
+tfplan

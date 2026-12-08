@@ -51,7 +51,7 @@ resource "aws_ecs_task_definition" "api" {
   requires_compatibilities = ["EC2"]
   network_mode             = "bridge"
   execution_role_arn       = aws_iam_role.ecs_task_execution.arn
-  task_role_arn            = aws_iam_role.ecs_task.id
+  task_role_arn            = aws_iam_role.ecs_task.arn
 
   container_definitions = jsonencode([
     {
@@ -168,7 +168,7 @@ resource "aws_ecs_service" "api" {
     container_port   = 8000
   }
 
-  depends_on = [aws_lb_listener.http]
+  depends_on = [aws_lb_listener.http, aws_ecs_cluster_capacity_providers.main]
 }
 
 resource "aws_ecs_service" "web" {
@@ -193,5 +193,5 @@ resource "aws_ecs_service" "web" {
     container_port   = 3000
   }
 
-  depends_on = [aws_lb_listener.http, aws_ecs_service.api]
+  depends_on = [aws_lb_listener.http, aws_ecs_service.api, aws_ecs_cluster_capacity_providers.main]
 }

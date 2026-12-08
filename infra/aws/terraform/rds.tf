@@ -12,7 +12,7 @@ resource "aws_db_instance" "postgres" {
   identifier = "${local.name_prefix}-postgres"
 
   engine         = "postgres"
-  engine_version = "16.4"
+  engine_version = "16"
   instance_class = var.db_instance_class
 
   allocated_storage     = 20
